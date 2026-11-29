@@ -1,0 +1,25 @@
+{
+  "status": "draft-not-published",
+  "url": "https://www.from-creativity.com/films",
+  "slug": "films",
+  "title": "Film Notes｜作品解説・監督の言葉｜From Creativity",
+  "description": "佐々木駿平によるドキュメンタリー作品の解説。『澄江の空』の本編とあらすじ、作品ステートメント、人物を撮る理由を掲載しています。",
+  "canonical": "https://www.from-creativity.com/films",
+  "robots_after_approval": "index,follow",
+  "preview_robots": "noindex,nofollow",
+  "layout": "single scrolling page; all works are inline HTML sections",
+  "og": {
+    "type": "website",
+    "title": "Film Notes｜作品解説・監督の言葉｜From Creativity",
+    "description": "佐々木駿平によるドキュメンタリー作品の解説。『澄江の空』の本編とあらすじ、作品ステートメント、人物を撮る理由を掲載しています。",
+    "url": "https://www.from-creativity.com/films",
+    "locale": "ja_JP",
+    "site_name": "From Creativity"
+  },
+  "wix": {
+    "pageName": "Film Notes",
+    "scope": "new page only",
+    "productionChangesApplied": false,
+    "publicationRequiresUserReview": true
+  }
+}

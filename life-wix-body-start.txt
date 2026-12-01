@@ -72,7 +72,7 @@
 <h2 id="life-film-title">『澄江の空』</h2>
 <p class="life-film-subtitle">86歳の傘屋、雨が降らない街で。</p>
 <p>作風の参考に、まずは作品をご覧ください。</p>
-<p class="life-film-note" id="life-film-note">この作品は、本サービスで制作した事例ではありません。佐々木駿平による人物の取材・撮影・編集の参考として掲載しています。</p>
+<p class="life-film-note" id="life-film-note">この作品は、本サービスで制作した事例ではありません。佐々木駿平による人物の取材・撮影・編集の参考として掲載しています。<br><a class="life-text-link" href="https://www.from-creativity.com/films#smies-sky">作品の背景・監督の言葉を読む（Film Notes）<span aria-hidden="true">→</span></a></p>
 <figure class="life-film">
 <div class="life-video-frame" data-life-video="zyBz4ht45mo" aria-describedby="life-film-note">
 <iframe src="https://www.youtube-nocookie.com/embed/zyBz4ht45mo?autoplay=0&amp;controls=1&amp;rel=0&amp;playsinline=1" title="代表作品『澄江の空』 YouTube動画プレーヤー" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -87,7 +87,7 @@
 <div class="life-wrap life-editorial">
 <div class="life-section-label"><span>03</span><p>誰が制作するのか</p></div>
 <div class="life-section-body life-director-grid">
-<figure class="life-portrait"><img src="https://static.wixstatic.com/media/0a9631_dc0b8ffe2cc6477a8663e46fb88d9f6f~mv2.jpg" alt="From Creativity代表・佐々木駿平" width="5024" height="3350" loading="lazy" decoding="async"><figcaption>Shumpei Sasaki</figcaption></figure>
+<figure class="life-portrait"><img src="https://static.wixstatic.com/media/0a9631_dc0b8ffe2cc6477a8663e46fb88d9f6f~mv2.jpg/v1/fit/w_1600,h_1600/file.webp" alt="From Creativity代表・佐々木駿平" width="5024" height="3350" loading="lazy" decoding="async"><figcaption>Shumpei Sasaki</figcaption></figure>
 <div class="life-director-copy">
 <p class="life-kicker">映像作家 ／ From Creativity代表</p>
 <h2 id="life-director-title">佐々木駿平</h2>

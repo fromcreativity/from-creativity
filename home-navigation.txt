@@ -1,0 +1,21 @@
+<style id="fc-home-navigation-style">
+#fc-home-navigation{box-sizing:border-box;width:100%;margin:0;padding:36px 24px 44px;background:#0A0907;border-top:1px solid rgba(194,160,109,.24);font-family:'Shippori Mincho B1','Noto Serif JP',serif;font-size:16px;font-weight:400;line-height:1.8;letter-spacing:.08em;color:#F5F1E8}
+#fc-home-navigation .fc-home-navigation-links{box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:100%;max-width:1120px;margin:0 auto;padding:0;list-style:none}
+#fc-home-navigation li{min-width:0;margin:0;padding:0}
+#fc-home-navigation li+li{border-left:1px solid rgba(194,160,109,.24)}
+#fc-home-navigation a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:56px;height:100%;padding:14px 18px;border:0;border-radius:0;background:transparent;color:#F5F1E8;text-decoration:none;text-align:center;font:inherit;letter-spacing:inherit;overflow-wrap:anywhere;transition:color .25s,background-color .25s}
+#fc-home-navigation li:first-child a{color:#C2A06D}
+#fc-home-navigation a:hover{color:#C2A06D;background:rgba(194,160,109,.05);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+#fc-home-navigation a:focus-visible{outline:2px solid #C2A06D;outline-offset:4px}
+@media(max-width:680px){#fc-home-navigation{padding:24px 24px 32px;font-size:15px}#fc-home-navigation .fc-home-navigation-links{grid-template-columns:1fr;max-width:480px}#fc-home-navigation li+li{border-left:0;border-top:1px solid rgba(194,160,109,.18)}#fc-home-navigation a{min-height:60px;padding:16px 8px}}
+@media(prefers-reduced-motion:reduce){#fc-home-navigation a{transition:none}}
+</style>
+<nav id="fc-home-navigation" aria-label="関連ページ">
+  <ul class="fc-home-navigation-links">
+    <li><a href="https://www.from-creativity.com/contact">無料相談・お問い合わせ</a></li>
+    <li><a href="https://www.from-creativity.com/life-documentary">本人・家族のドキュメンタリー</a></li>
+    <li><a href="https://www.from-creativity.com/films">作品と制作記を読む（Film Notes）</a></li>
+<li><a href="https://www.from-creativity.com/legal">特定商取引法に基づく表記</a></li>
+    <li><a href="https://www.youtube.com/@FromCreativity-Documentaries">公式YouTube</a></li>
+  </ul>
+</nav>

@@ -18,41 +18,165 @@
  #fc-life-documentary .life-faq-list details[open]>div{animation:none!important}
 }
 </style>
-<script id="fc-life-motion">
-(function(){
- 'use strict';
- var watcher, expiry;
- function start(){
-  var root=document.getElementById('fc-life-documentary');
-  if(!root)return false;
-  if(watcher)watcher.disconnect();
-  clearTimeout(expiry);
-  if(root.dataset.lifeMotion)return true;
-  root.dataset.lifeMotion='20261004';
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'), observer;
-  if(reduced.matches||!Element.prototype.animate)return true;
-  function move(el,delay,distance){
-   if(!el||reduced.matches||!el.isConnected)return;
-   el.animate([{opacity:.62,transform:'translateY('+distance+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:850,delay:delay||0,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'});
+<style id="fc-life-sequence">@media(prefers-reduced-motion:no-preference){
+ #fc-life-documentary[data-cut] .life-hero{--cut-m:0;position:relative;isolation:isolate;overflow:clip}
+ #fc-life-documentary[data-cut] .life-hero::before{content:"";position:absolute;inset:0 -45%;pointer-events:none;z-index:-1;background:linear-gradient(102deg,transparent 40%,rgba(194,160,109,.025) 46%,rgba(194,160,109,.16) 49.8%,rgba(194,160,109,.36) 50%,rgba(194,160,109,.045) 50.4%,transparent 61%);transform:translate3d(calc(12% - var(--cut-m)*28%),0,0)}
+ #fc-life-documentary[data-cut] .life-hero-heading{transform-origin:left top;transform:translate3d(0,calc(var(--cut-m)*24px),0) scale(calc(1 - var(--cut-m)*.085))}
+ #fc-life-documentary[data-cut] .life-hero-heading h1 span{transform:translate3d(calc(var(--cut-m)*min(4vw,45px)),0,0)}
+ #fc-life-documentary[data-cut] .life-hero-heading h1 span:nth-child(2){transform:translate3d(calc(var(--cut-m)*min(10vw,100px)),0,0)}
+ #fc-life-documentary[data-cut] .life-hero-heading h1 span:nth-child(3){transform:translate3d(calc(var(--cut-m)*min(16vw,145px)),0,0)}
+ #fc-life-documentary[data-cut] .life-film{--cut-v:1;padding-bottom:var(--cut-hold,0px)}
+ #fc-life-documentary[data-cut] .life-video-frame{transform-origin:50% 56%;transform:translate3d(0,var(--cut-y,0px),0) scale(calc(.70 + var(--cut-v)*.30));clip-path:inset(calc((1 - var(--cut-v))*6%) calc((1 - var(--cut-v))*8%) round calc((1 - var(--cut-v))*18px))}
+ #fc-life-documentary[data-cut] .life-film figcaption{transform:translate3d(0,var(--cut-y,0px),0)}
+ #fc-life-documentary[data-cut] .life-portrait img{transition:opacity 1400ms cubic-bezier(.32,0,.34,1)}
+ #fc-life-documentary[data-cut] .life-portrait img[data-fade-pending]{opacity:0;transition:none}
+ #fc-life-documentary[data-cut] :is(.life-section-label p,.life-price-intro){position:relative}
+ #fc-life-documentary[data-cut] :is(.life-section-label p,.life-price-intro)::before{content:"";position:absolute;top:-1px;left:0;width:min(14em,90%);height:2px;background:linear-gradient(90deg,var(--life-gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .84s ease-out;pointer-events:none}
+ #fc-life-documentary[data-cut] :is(.life-section-label p,.life-price-intro)[data-cut-entered]::before{transform:scaleX(1)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ #fc-life-documentary[data-cut] .life-section-label{position:relative}
+ #fc-life-documentary[data-cut] .life-section-label p::before{content:none}
+ #fc-life-documentary[data-cut] .life-section-label::before{content:"";position:absolute;left:0;top:-10px;width:4.5rem;height:1px;background:linear-gradient(90deg,var(--life-gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .84s ease-out;pointer-events:none}
+ #fc-life-documentary[data-cut] .life-section-label:has(>p[data-cut-entered])::before{transform:scaleX(1)}
+}
+#fc-life-documentary[data-cut] .life-video-frame:focus-within,#fc-life-documentary[data-cut] .life-film[data-cut-play] .life-video-frame{clip-path:none}
+</style>
+<script id="fc-life-sequence-script">(function(){
+  'use strict';
+  const rootId='fc-life-documentary';
+  function mount(root){
+    if(root.hasAttribute('data-cut-mounted')||!window.IntersectionObserver)return;
+    root.setAttribute('data-cut-mounted','');
+    const family=rootId==='fc-life-documentary';
+    const mq=matchMedia('(prefers-reduced-motion: reduce)');
+    const mast=root.querySelector(family?'.life-hero':'.notes-intro');
+    const panels=Array.from(root.querySelectorAll(family?'.life-film':'.notes-feature'));
+    const portrait=root.querySelector('.life-portrait img');
+    const visible=new Set(), revealed=new WeakSet(), running=new Set();
+    const bounded=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+    const sectionSelector=family?'.life-section-label p,.life-section-body h2,.life-price-intro,.life-contact h2':'.film-columns h3,.film-prose>p:first-child,.film-records li,.film-press a,.film-footer-inner';
+    const film=family?panels[0]:null;
+    let raf=0,y=null,lastTime=0,hold=0,center=0,first=true;
+    const playingPanels=new WeakSet();
+    function run(el,frames,ms,delay=0){
+      if(!el || !el.animate || mq.matches)return;
+      const a=el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.18,.8,.24,1)',fill:'backwards'});
+      running.add(a);a.onfinish=a.oncancel=()=>running.delete(a);
+    }
+    function showPortrait(){
+      revealed.add(portrait);
+      portrait.removeAttribute('data-fade-pending');
+    }
+    function section(el){
+      if(revealed.has(el))return;
+      if(el===portrait){
+        if(portrait.complete)showPortrait();
+        else{
+          portrait.addEventListener('load',showPortrait,{once:true});
+          portrait.addEventListener('error',showPortrait,{once:true});
+        }
+        return;
+      }
+      revealed.add(el);
+      el.setAttribute('data-cut-entered','');
+      if(el.matches('h3,h2,.life-section-label p,.life-price-intro')){
+        if(!el.matches('.life-price-intro'))run(el,[{transform:'translate3d(0,23px,0)',opacity:.66},{transform:'none',opacity:1}],640);
+      }else run(el,[{transform:'translate3d(0,16px,0)',opacity:.78},{transform:'none',opacity:1}],590);
+    }
+    function paint(time){
+      raf=0;if(!root.isConnected){dispose();return;}
+      const target=scrollY, h=innerHeight, dt=bounded(time-lastTime,8,75);lastTime=time;
+      if(y===null||Math.abs(y-target)>h*.56)y=target;
+      else y+= (target-y)*(1-Math.exp(-dt/52));
+      if(Math.abs(target-y)<.3)y=target;
+      // Read all geometry first. The measuring elements themselves never transform.
+      const samples=Array.from(visible,el=>({el,top:el.getBoundingClientRect().top+target-y}));
+      for(const {el,top} of samples){
+        if(el===mast){
+          const p=bounded((el.offsetTop-top)/Math.min(h*.70,500));
+          el.style.setProperty('--cut-m',p.toFixed(4));
+        }else{
+          const iframe=el.querySelector('iframe');
+          if(iframe&&document.activeElement===iframe){playingPanels.add(el);el.setAttribute('data-cut-play','');}
+          if(playingPanels.has(el))continue;
+          const limit=family?center:h*.34;
+          const t=bounded((h*.94-top)/Math.max(1,h*.94-limit));
+          const eased=t*t*(3-2*t);
+          el.style.setProperty('--cut-v',eased.toFixed(4));
+          if(family)el.style.setProperty('--cut-y',bounded(limit-top,0,hold).toFixed(2)+'px');
+        }
+      }
+      if(y!==target&&visible.size)schedule();
+    }
+    function schedule(){if(!raf&&visible.size)raf=requestAnimationFrame(paint);}
+    function measure(){
+      if(film){
+        const height=film.querySelector('.life-video-frame').offsetHeight;
+        center=bounded((innerHeight-height)*.38,14,innerHeight*.3);
+        hold=height+90<innerHeight?Math.min(150,innerHeight*.19):0;
+        film.style.setProperty('--cut-hold',hold+'px');
+      }
+      schedule();
+    }
+    function selectPlayer(e){
+      if(!mq.matches){
+        const panel=e.target.closest('.gamushara-poster')?.closest('.notes-feature');
+        if(panel){playingPanels.add(panel);panel.setAttribute('data-cut-play','');}
+      }
+    }
+    const scenes=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);}schedule();},{rootMargin:'14% 0px'});
+    const sections=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&!mq.matches){section(e.target);sections.unobserve(e.target);}},{rootMargin:'0px 0px -4%'});
+    function stop(){
+      cancelAnimationFrame(raf);raf=0;y=null;
+      scenes.disconnect();sections.disconnect();visible.clear();
+      if(portrait){
+        portrait.removeAttribute('data-fade-pending');
+        portrait.removeEventListener('load',showPortrait);
+        portrait.removeEventListener('error',showPortrait);
+      }
+      root.removeAttribute('data-cut');
+      for(const animation of running)animation.cancel();
+      removeEventListener('scroll',schedule);removeEventListener('resize',measure);
+      root.removeEventListener('click',selectPlayer,true);
+    }
+    function configure(){
+      stop();if(mq.matches)return;
+      root.setAttribute('data-cut','');
+      if(family)root.dataset.lifeMotion='20261210-film';
+      if(portrait&&!revealed.has(portrait)){
+        portrait.setAttribute('data-fade-pending','');
+        sections.observe(portrait);
+      }
+      root.querySelectorAll(sectionSelector).forEach(el=>{if(!revealed.has(el))sections.observe(el)});
+      scenes.observe(mast);panels.forEach(p=>scenes.observe(p));measure();
+      if(first&&!location.hash&&scrollY<5){
+        const titles=root.querySelectorAll(family?'.life-hero-heading h1 span':'.notes-intro h1');
+        titles.forEach((el,i)=>run(el,[
+          {clipPath:'inset(0 0 85% 0)',opacity:.5,translate:'0 18px'},
+          {clipPath:'inset(0 0 0% 0)',opacity:1,translate:'0 0'}],820,i*105));
+      }
+      first=false;
+      addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure);
+      root.addEventListener('click',selectPlayer,true);
+    }
+    function dispose(){
+      stop();mq.removeEventListener('change',configure);
+      removeEventListener('pagehide',leave);
+      removal.disconnect();root.removeAttribute('data-cut-mounted');
+    }
+    function leave(e){if(!e.persisted)dispose();}
+    const removal=new MutationObserver(()=>{if(!root.isConnected)dispose();});
+    removal.observe(document.body,{childList:true,subtree:true});
+    mq.addEventListener('change',configure);addEventListener('pagehide',leave);
+    configure();
   }
-  if(!location.hash){
-   root.querySelectorAll('h1 span').forEach(function(el,i){move(el,i*120,18)});
-   move(root.querySelector('.life-hero-copy'),200,14);
+  function boot(){
+    const root=document.getElementById(rootId);if(root){mount(root);return;}
+    const wait=new MutationObserver(()=>{const r=document.getElementById(rootId);if(r){wait.disconnect();clearTimeout(limit);mount(r);}});
+    wait.observe(document.documentElement,{subtree:true,childList:true});
+    const limit=setTimeout(()=>wait.disconnect(),10000);
   }
-  if('IntersectionObserver' in window){
-   observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){move(entry.target,0,16);observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -32px 0px'});
-   root.querySelectorAll('.life-section-label,.life-section-body h2,.life-portrait,.life-context,.life-contact h2').forEach(function(el){observer.observe(el)});
-  }
-  function stop(){if(!reduced.matches)return;if(observer)observer.disconnect();root.getAnimations({subtree:true}).forEach(function(animation){animation.cancel()})}
-  if(reduced.addEventListener)reduced.addEventListener('change',stop);
-  return true;
- }
- function boot(){if(!start()){
-   watcher=new MutationObserver(start);
-   watcher.observe(document.documentElement,{childList:true,subtree:true});
-   expiry=setTimeout(function(){watcher.disconnect()},10000);
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>

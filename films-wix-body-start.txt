@@ -6,18 +6,18 @@
 <path d="M217.5 622.5C227.5 622.5 235.5 630.7 235.5 641V645.5C235.5 650 225.5 663.2 225.5 670.5V699.5C225.5 706 226.6 712 228.5 717.5H207C209.5 709.5 210 703.6 210 699.5L209.9 675C209.9 668.5 209.5 665.7 206.4 660C203.8 655 199.5 648.5 199.5 645.5V641C199.5 630.7 207.5 622.5 217.5 622.5Z"/>
 </g>
 </svg><span><span class="film-brand-name">From Creativity</span><span class="film-brand-owner">佐々木駿平</span></span></a><nav aria-label="サイトのご案内"><a href="https://www.from-creativity.com/#works">Works</a><a href="https://www.from-creativity.com/contact">お問い合わせ</a></nav></div></header>
-<main id="notes-main"><div class="film-wrap notes-intro"><p class="film-kicker">作品解説・監督の言葉</p><h1>Film Notes<span class="notes-period">.</span></h1><p>作品のあらすじと本編、制作の背景を紹介します。</p><nav class="notes-contents" aria-label="このページの作品"><a href="#smies-sky">澄江の空 <span aria-hidden="true">↓</span></a></nav></div>
+<main id="notes-main"><div class="film-wrap notes-intro"><p class="film-kicker">作品解説・監督の言葉</p><h1>Film Notes<span class="notes-period">.</span></h1><p>作品のあらすじと本編、制作の背景を紹介します。</p><nav class="notes-contents" aria-label="このページの作品"><a href="#smies-sky">澄江の空 <span aria-hidden="true">↓</span></a><a href="#gamushara">応援は、必ず届く。 <span aria-hidden="true">↓</span></a></nav></div>
 <article id="smies-sky" class="notes-film" aria-labelledby="smies-sky-film-title">
 <div class="film-wrap notes-feature"><section class="film-hero" aria-labelledby="smies-sky-film-title"><div class="film-wrap">
 <p class="film-kicker">自主制作短編ドキュメンタリー</p>
 <div class="film-hero-grid"><div>
-<h2 id="smies-sky-film-title">澄江の空<span class="film-english"><span class="film-slash">/</span> Smie&#x27;s Sky</span></h2>
+<h2 id="smies-sky-film-title">澄江の空<span class="film-english"><span class="film-slash">/</span> Sumie's sky</span></h2>
 <p class="film-tagline">86歳の傘屋、雨が降らない街で。</p>
 </div></div>
 
 </div></section><section class="film-section notes-feature-video" id="smies-sky-film-watch" aria-labelledby="smies-sky-film-watch-title"><div class="film-wrap">
 <div class="film-watch-heading"><h3 id="smies-sky-film-watch-title">本編を観る</h3><p>『澄江の空』／約11分</p></div>
-<figure><div class="film-player"><iframe src="https://www.youtube-nocookie.com/embed/zyBz4ht45mo?autoplay=0&amp;controls=1&amp;rel=0&amp;playsinline=1" title="『澄江の空 / Smie's Sky』本編 YouTube動画プレーヤー" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption class="film-player-caption"><span>自主制作短編ドキュメンタリー／2026年</span><a href="https://youtu.be/zyBz4ht45mo" target="_blank" rel="noopener noreferrer">YouTubeで本編を観る ↗</a></figcaption></figure>
+<figure><div class="film-player"><a class="film-poster sumie-poster" href="https://youtu.be/zyBz4ht45mo" target="_blank" rel="noopener noreferrer" aria-label="『澄江の空』の本編を再生"><img src="https://i.ytimg.com/vi/zyBz4ht45mo/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""><span class="film-play-label"><i aria-hidden="true"></i>本編を観る</span></a></div><figcaption class="film-player-caption"><span>自主制作短編ドキュメンタリー／2026年</span><a href="https://youtu.be/zyBz4ht45mo" target="_blank" rel="noopener noreferrer">YouTubeで本編を観る ↗</a></figcaption></figure>
 </div></section><div class="notes-feature-meta"><dl class="film-details"><div><dt>制作年・長さ</dt><dd>2026年・約11分</dd></div><div><dt>撮影地</dt><dd>東京・青梅</dd></div><div><dt>監督</dt><dd>佐々木駿平</dd></div></dl><div class="film-actions"><a class="film-action film-action-primary" href="https://youtu.be/zyBz4ht45mo" target="_blank" rel="noopener noreferrer">本編を観る<span class="film-sr-only">（YouTube・新しいタブ）</span></a><a class="film-action" href="https://www.from-creativity.com/contact">上映について相談する</a></div></div></div>
 <section class="film-section" aria-labelledby="smies-sky-film-synopsis-title"><div class="film-wrap film-columns">
 <h3 id="smies-sky-film-synopsis-title">あらすじ</h3><div><div class="film-prose film-synopsis"><p>雨が降らない日も、86歳の荒井澄江さんは青梅の傘店に立つ。売り上げのない日が続く店先で、幼いころの空襲の記憶と、いまも店を続ける思いを語る。老舗の傘店を営む一人の女性の言葉から、青梅の過去と現在が見えてくる。</p></div><nav class="film-reading-nav" aria-label="このページの内容"><a href="#smies-sky-film-watch">このページで本編を観る</a><a href="#smies-sky-film-statement">作品ステートメント</a><a href="#smies-sky-film-director">監督の言葉</a></nav></div>
@@ -44,5 +44,57 @@
 <section class="film-contact" aria-labelledby="smies-sky-film-contact-title"><div class="film-wrap film-columns">
 <h3 id="smies-sky-film-contact-title">上映・取材について</h3><div><p>作品の上映や取材をご希望の方は、お問い合わせフォームからご連絡ください。ご相談内容の欄には、作品名とご用件をお書きください。</p><div class="film-actions"><a class="film-action" href="https://www.from-creativity.com/contact">上映について相談する</a></div></div>
 </div></section>
+</article>
+<article id="gamushara" class="notes-film" aria-labelledby="gamushara-title">
+<div class="film-wrap notes-feature">
+<header class="film-hero"><p class="film-kicker">我武者羅応援団 × クボタスピアーズ船橋・東京ベイ</p>
+<h2 id="gamushara-title"><span>応援は、</span><wbr><span>必ず届く。</span></h2>
+<p class="film-tagline">エールのあとに返ってきた声。</p>
+</header>
+<section class="film-section notes-feature-video" id="gamushara-watch" aria-label="『応援は、必ず届く。』本編">
+<figure><div class="film-player gamushara-player"><a class="film-poster gamushara-poster" href="https://youtu.be/igdrY2_I9Fo" target="_blank" rel="noopener noreferrer" aria-label="『応援は、必ず届く。』の本編を再生"><img src="https://cdn.jsdelivr.net/gh/fromcreativity/from-creativity@c70883bc5ee0f920eab1838b9ff7facfad60f1ac/gamushara-still.webp" width="1600" height="900" alt="晴れた練習場で、選手たちを見つめる我武者羅応援団の後ろ姿" loading="lazy" decoding="async"><span class="film-play-label"><i aria-hidden="true"></i>本編を観る</span></a></div>
+<figcaption class="film-player-caption"><span>練習視察ドキュメンタリー／2026年</span><a href="https://youtu.be/igdrY2_I9Fo" target="_blank" rel="noopener noreferrer">YouTubeで本編を観る ↗</a></figcaption></figure>
+</section>
+<div class="notes-feature-meta"><dl class="film-details">
+<div><dt>制作年・長さ</dt><dd>2026年・8分09秒</dd></div><div><dt>撮影地</dt><dd>クボタスピアーズ船橋・東京ベイ 練習場</dd></div><div><dt>監督・撮影・編集</dt><dd>佐々木駿平</dd></div></dl>
+<div class="film-actions"><a class="film-action" href="https://note.com/from_creativity/n/na2bfcc765180" target="_blank" rel="noopener noreferrer">noteで制作記を読む</a></div></div>
+</div>
+<section class="film-section" aria-labelledby="gamushara-synopsis"><div class="film-wrap film-columns">
+<h3 id="gamushara-synopsis">あらすじ</h3><div class="film-prose film-synopsis"><p>我武者羅応援団がクボタスピアーズ船橋・東京ベイの練習場を訪ねた。練習の合間、選手に向かってエールを送る。声がやんだあとに返ってくる笑顔や言葉までを記録したドキュメンタリー。</p></div>
+</div></section>
+<section class="film-section" aria-labelledby="gamushara-director"><div class="film-wrap film-columns">
+<div class="film-sticky-label"><h3 id="gamushara-director">制作記</h3><p class="film-section-note">監督・佐々木駿平</p></div>
+<div><div class="film-prose"><p>「いいぞ、いいぞ、一平さん！」</p>
+<p>本編の終盤、岡田一平選手にエールを送った勢いで、我武者羅応援団の武藤さんが「入団決定」と言い出す。僕は、あのくだりが好きだ。</p>
+<p>僕は野球ファンなので、ひいきの選手が試合の外でふっと笑っているところを見られると、なんだか得をした気がする。初稿を武藤さんに見てもらったときにも、そんな話をした。スピアーズを応援している人に、一平さんのあの顔を見てもらいたかった。</p>
+<p>11月19日、応援団に同行して、クボタスピアーズ船橋・東京ベイの練習場へ行った。12月13日の開幕戦で、応援団がエールを送る相手は、スタンドに集まるファン、オレンジアーミーだ。その日を迎える前に、チームの人たちに会い、練習を見て、言葉を交わしてきたことも伝わるといい。武藤さんとは、そんな話をしていた。</p>
+<p>練習場では、選手やコーチからファンに向けた短いメッセージ動画も撮った。その合間に、居合わせた選手へ、その場でエールを送ることがあった。予定していた撮影を終えて素材を見返すと、僕の目は何度も、そういう場面で止まった。</p>
+<p>最初は3分ほどのつもりだった。けれど、エールの声がやんだところで切るには惜しい場面がいくつもある。受け取った人が、少し遅れて笑ったり、ひと言返したりする。尺を詰めるなら、たぶん、そういう数秒から削ることになる。武藤さんが無理に短くしなくていいと言ってくれて、その数秒を残しながらつないでいった。できあがった映像は、8分あまりになった。</p>
+<p>鈴木力さんは、ファンがスタンドにいてくれるだけで力になる、と話してくれた。そのあと、力さん自身がエールを受ける番が来る。声がやむと、元気をもらった、と力さんが返す。</p>
+<p>ふだんの私は、インタビューを頼りに映像の流れをつくることが多い。<br>だが今回はナレーションを入れず、テロップも最小限にした。声の途中で聞き手の顔へ移るか、返事が来るまで同じ画で待つか。わずかな間の置き方で、同じ言葉の聞こえ方が変わる。そこが難しくて、面白かった。</p>
+<p>はじめ、題には「きっと」と入れていた。届くといいな、という僕の気持ちに近かったし、そのくらいの言い方なら、見る人にもそれぞれの受け取り方があると思った。武藤さんはその響きもいいと言ってくれたうえで、我武者羅応援団がファンに向けて言うなら「必ず」だ、と話した。</p>
+<p>最後の画面に、『応援は、必ず届く。』と入れた。</p>
+<p>この作品の監督を務め、撮影から編集まで担当しました。ご一緒した我武者羅応援団の皆さん、練習場で迎えてくださったスピアーズの皆さん、ありがとうございました。</p></div>
+<p class="film-signature">佐々木駿平</p><div class="film-links"><a href="https://note.com/from_creativity/n/na2bfcc765180" target="_blank" rel="noopener noreferrer">noteの元記事を読む ↗</a><a href="https://x.com/Kubota_Spears/status/2130212666434335225" target="_blank" rel="noopener noreferrer">クボタスピアーズ公式X｜壮行会と映像の案内 ↗</a><a href="https://www.from-creativity.com/#client-works">法人・店舗向けの制作実績を見る</a></div>
+</div></div></section>
 </article></main>
 <footer class="film-footer"><div class="film-wrap film-footer-inner"><a href="#notes-main">Film Notesの先頭へ ↑</a><a href="https://www.from-creativity.com/">From Creativity トップへ</a><span>© 2026 SHUMPEI SASAKI</span></div></footer></div>
+<script>
+(function () {
+  document.querySelectorAll('#fc-films .film-poster').forEach(poster => {
+    poster.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const videoID = new URL(poster.href).pathname.slice(1);
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = poster.getAttribute('aria-label');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + videoID + '?autoplay=1&controls=1&playsinline=1&rel=0';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      poster.replaceWith(player);
+      player.focus({ preventScroll: true });
+    });
+  });
+})();
+</script>
